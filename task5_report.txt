@@ -1,0 +1,17 @@
+Network Traffic Analysis Report
+Date: February 19, 2026
+Analyst: Gypsy 
+Tooling: Wireshark 4.x 
+Source File: task5.pcap 
+1. Executive Summary
+This report details the analysis of live network traffic captured on February 19, 2026. The capture reveals a high volume of infrastructure maintenance traffic, specifically focused on Online Certificate Status Protocol (OCSP) requests. The data shows a workstation interacting with multiple Certificate Authorities (CAs) to verify the validity of digital certificates for various web services, including Google, Amazon, Microsoft, and Starfield Technologies.
+2. Protocol Distribution & Identification
+The following primary protocols were identified within the task5.pcap file:ProtocolTypical PortFunction Observed in CaptureHTTPTCP 80Used for OCSP requests and Firefox connectivity checks.+2OCSPN/A (Payload)Validating the revocation status of SSL/TLS certificates. TCPVariousProviding reliable transport for the HTTP/OCSP data streams.
+3. Detailed Traffic Analysis
+A. OCSP (Online Certificate Status Protocol)The vast majority of the capture consists of HTTP POST requests directed at OCSP responders. This is a critical security function where the browser asks a CA if a specific certificate is still trustworthy.+3Key Hosts Identified: * o.pki.goog (Google Trust Services) 1ocsp.sectigo.com (Sectigo/Comodo) ocsp.digicert.com (DigiCert) oneocsp.microsoft.com (Microsoft Azure) ocsp.starfieldtech.com (Starfield/GoDaddy) 
+Result: The responders consistently returned HTTP 200 OK with signed OCSP responses, confirming the certificates were valid at the time of the query.
+B. Connectivity Verification (Firefox Detect Portal)Observation: A GET request to detectportal.firefox.com/success.txt?ipv4.Analysis: This is a standard "Captive Portal" check used by the Firefox browser to determine if the workstation has active internet access or is trapped behind a login page.Response: The server returned a plain-text "success" message.
+4. Security & Traffic Categorization Management Traffic: The capture is dominated by certificate management. This indicates a high level of background security activity as the system validates secure connections.+1Infrastructure Reliance: The traffic reveals heavy reliance on Cloudflare and Akamai CDNs, which are hosting the OCSP responders for several major authorities.
+Data Integrity: The presence of X-Frame-Options: SAMEORIGIN and Content-Security-Policy headers in the responses shows active defensive configurations on the responder servers.
+5. Conclusion
+The task5.pcap file represents a standard "security handshake" phase of network activity. No malicious patterns, such as data exfiltration or unauthorized scanning, were detected. All observed traffic follows standard protocols for modern web security and browser connectivity.
